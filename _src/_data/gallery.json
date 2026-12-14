@@ -7,8 +7,8 @@
     },
     {
       "file": "shelf.jpg",
-      "caption": "Shelves of media and figurines",
-      "alt": "A bookcase of books and games as well as figurines"
+      "caption": "Shelves of books, some music, and CD Player",
+      "alt": "A bookcase of books and music and a Cd player"
     }
   ],
   "Stores": [
@@ -25,19 +25,19 @@
   ],
   "Tech": [
     {
-      "file": "cdplayer.jpg",
+      "file": "CdPlayer.jpg",
       "caption": "Philips MC235(B?) CD Player",
       "alt": "philips mc235 cd player"
     },
     {
       "file": "dvdburner.jpg",
       "caption": "DVD Burner",
-      "alt": "Son DVD burner"
+      "alt": "Sony DVD burner"
     },
     {
       "file": "VhsPlayer.jpg",
-      "caption": "Vhs Player",
-      "alt": ""
+      "caption": "Panasonic Vhs Player",
+      "alt": "Panasonic"
     }
   ]
 }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
      <meta charset="UTF-8">
-     <meta name="viewport"
+      <meta name="viewport"
            content="width=device-width,
            user-scalable=no,
            initial-scale=1.0,
@@ -16,20 +16,32 @@
 
 </head>
 <body>
-
-    {{ content | safe }}
 {% include "layouts/navbar.html" %}
+    {{ content | safe }}
 
 
-<strong>Page last updated:</strong>
-{% if gitLastCommit %}
-  <time class="fmt-date" datetime="{{ gitLastCommit }}">{{ gitLastCommit }}</time>
-{% else %}
-  <em>not yet committed</em>
-{% endif %}
-&middot;
-<strong>Site last built:</strong>
-<time class="fmt-date" datetime="{{ build.timestamp }}">{{ build.timestamp }}</time>
+
+<footer style="background-color: #ffffff; color: #1111118f; border: 2px solid #000000; padding: 1rem; margin-top: 2rem;">
+  <div style="margin-bottom: 0.75rem;">
+    <strong>Page last updated:</strong>
+    {% if gitLastCommit %}
+      <time class="fmt-date" datetime="{{ gitLastCommit }}">{{ gitLastCommit }}</time>
+    {% else %}
+      <em>not yet committed</em>
+    {% endif %}
+    &middot;
+    <strong>Site last built:</strong>
+    <time class="fmt-date" datetime="{{ build.timestamp }}">{{ build.timestamp }}</time>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+    <p style="margin: 0;">
+      <a href="https://github.io" style="color: #0056b3;">Physical Media and Digital Ownership</a> © 2026 by <a href="https://github.com" style="color: #0056b3;">Tessa Daley</a> is licensed under <a href="https://creativecommons.org" style="color: #0056b3;">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International</a><img src="https://creativecommons.org" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://creativecommons.org" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://creativecommons.org" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://creativecommons.org" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
+    </p>
+    <img src="{{ '/img/badge.svg' | url }}" alt="AI Badge" style="height: 20px; width: auto;"> 
+    <body>Used for troubleshooting purposes</body>
+  </div>
+</footer>
 
 <is-land on:visible>
   <template data-island>

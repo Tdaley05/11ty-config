@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
      <meta charset="UTF-8">
-     <meta name="viewport"
+      <meta name="viewport"
            content="width=device-width,
            user-scalable=no,
            initial-scale=1.0,
@@ -16,103 +16,120 @@
 
 </head>
 <body>
-
-    <p>Please press a button to choose a topical set of images.</p>
-
-
-<is-land on:visible>
-  <div id="gallery" v-scope="{ active: 'all' }">
-    <div class="filters">
-      <button @click="active = 'all'" :class="{ on: active === 'all' }" :aria-pressed="active === 'all'">All</button>
-      
-      <button @click="active = 'Media'" :class="{ on: active === 'Media' }" :aria-pressed="active === 'Media'">Media</button>
-      
-      <button @click="active = 'Stores'" :class="{ on: active === 'Stores' }" :aria-pressed="active === 'Stores'">Stores</button>
-      
-      <button @click="active = 'Tech'" :class="{ on: active === 'Tech' }" :aria-pressed="active === 'Tech'">Tech</button>
-      
-    </div>
-    <p aria-live="polite">Showing: <span v-text="active"></span></p>
-    
-    <section class="topic" v-show="active === 'all' || active === 'Media'">
-      <h3>Media</h3>
-      <div class="row">
-        
-        <figure>
-          <img src="img/Media/cds.jpg" alt="A small display stack of CDs">
-          <figcaption>Stack of CDs</figcaption>
-        </figure>
-        
-        <figure>
-          <img src="img/Media/shelf.jpg" alt="A bookcase of books and games as well as figurines">
-          <figcaption>Shelves of media and figurines</figcaption>
-        </figure>
-        
-      </div>
-    </section>
-    
-    <section class="topic" v-show="active === 'all' || active === 'Stores'">
-      <h3>Stores</h3>
-      <div class="row">
-        
-        <figure>
-          <img src="img/Stores/exchange.jpg" alt="The Exchange in Pittsburgh, Pennsylvania">
-          <figcaption>The Exhange</figcaption>
-        </figure>
-        
-        <figure>
-          <img src="img/Stores/vincent.jpg" alt="St Vincent DePaul&#39;s Thrift Store in Pittsburgh, Pennsylvania">
-          <figcaption>Thrift Store</figcaption>
-        </figure>
-        
-      </div>
-    </section>
-    
-    <section class="topic" v-show="active === 'all' || active === 'Tech'">
-      <h3>Tech</h3>
-      <div class="row">
-        
-        <figure>
-          <img src="img/Tech/cdplayer.jpg" alt="philips mc235 cd player">
-          <figcaption>Philips MC235(B?) CD Player</figcaption>
-        </figure>
-        
-        <figure>
-          <img src="img/Tech/dvdburner.jpg" alt="Son DVD burner">
-          <figcaption>DVD Burner</figcaption>
-        </figure>
-        
-        <figure>
-          <img src="img/Tech/VhsPlayer.jpg" alt="Vhs Player">
-          <figcaption>Vhs Player</figcaption>
-        </figure>
-        
-      </div>
-    </section>
-    
-  </div>
-
-  <template data-island>
-    <script type="module">
-      import { createApp } from './js/petite-vue.js'
-      createApp().mount('#gallery')
-    </script>
-  </template>
-</is-land>
-<nav>
+<nav class="navbar">
   <a href="index.html">Home</a>
   <a href="guide.html">Guide</a>
   <a href="gallery-auto.html">Gallery</a>
+  <a href="https://www.zotero.org/groups/6650820/physical_media_and_digital_ownership/library" target="_blank" rel="noopener noreferrer">Zotero</a>
 </nav>
 
+    <main class="gallery-wrapper">
+  <p>Please press a button to choose a topical set of images.</p>
 
-<strong>Page last updated:</strong>
 
-  <time class="fmt-date" datetime="2026-11-19T10:31:41-05:00">2026-11-19T10:31:41-05:00</time>
+  <is-land on:visible>
+    <div id="gallery" v-scope="{ active: '' }">
+      <div class="filters">
+        
+        <button @click="active = 'Media'" :class="{ on: active === 'Media' }" :aria-pressed="active === 'Media'">Media</button>
+        
+        <button @click="active = 'Stores'" :class="{ on: active === 'Stores' }" :aria-pressed="active === 'Stores'">Stores</button>
+        
+        <button @click="active = 'Tech'" :class="{ on: active === 'Tech' }" :aria-pressed="active === 'Tech'">Tech</button>
+        
+        <button @click="active = 'all'" :class="{ on: active === 'all' }" :aria-pressed="active === 'all'">All</button>
+      </div>
+      <p aria-live="polite">Showing: <span v-text="active || 'none'"></span></p>
+      
+      <section class="topic" v-show="active === 'all' || active === 'Media'">
+        <h3>Media</h3>
+        <div class="row">
+          
+          <figure>
+            <img src="img/Media/cds.jpg" alt="A small display stack of CDs">
+            <figcaption>Stack of CDs</figcaption>
+          </figure>
+          
+          <figure>
+            <img src="img/Media/shelf.jpg" alt="A bookcase of books and music and a Cd player">
+            <figcaption>Shelves of books, some music, and CD Player</figcaption>
+          </figure>
+          
+        </div>
+      </section>
+      
+      <section class="topic" v-show="active === 'all' || active === 'Stores'">
+        <h3>Stores</h3>
+        <div class="row">
+          
+          <figure>
+            <img src="img/Stores/exchange.jpg" alt="The Exchange in Pittsburgh, Pennsylvania">
+            <figcaption>The Exhange</figcaption>
+          </figure>
+          
+          <figure>
+            <img src="img/Stores/vincent.jpg" alt="St Vincent DePaul&#39;s Thrift Store in Pittsburgh, Pennsylvania">
+            <figcaption>Thrift Store</figcaption>
+          </figure>
+          
+        </div>
+      </section>
+      
+      <section class="topic" v-show="active === 'all' || active === 'Tech'">
+        <h3>Tech</h3>
+        <div class="row">
+          
+          <figure>
+            <img src="img/Tech/CdPlayer.jpg" alt="philips mc235 cd player">
+            <figcaption>Philips MC235(B?) CD Player</figcaption>
+          </figure>
+          
+          <figure>
+            <img src="img/Tech/dvdburner.jpg" alt="Sony DVD burner">
+            <figcaption>DVD Burner</figcaption>
+          </figure>
+          
+          <figure>
+            <img src="img/Tech/VhsPlayer.jpg" alt="Panasonic">
+            <figcaption>Panasonic Vhs Player</figcaption>
+          </figure>
+          
+        </div>
+      </section>
+      
+    </div>
 
-&middot;
-<strong>Site last built:</strong>
-<time class="fmt-date" datetime="2026-11-30T20:02:05.941Z">2026-11-30T20:02:05.941Z</time>
+    <template data-island>
+      <script type="module">
+        import { createApp } from './js/petite-vue.js'
+        createApp().mount('#gallery')
+      </script>
+    </template>
+  </is-land>
+</main>
+
+
+
+
+<footer style="background-color: #ffffff; color: #1111118f; border: 2px solid #000000; padding: 1rem; margin-top: 2rem;">
+  <div style="margin-bottom: 0.75rem;">
+    <strong>Page last updated:</strong>
+    
+      <time class="fmt-date" datetime="2026-11-19T10:31:41-05:00">2026-11-19T10:31:41-05:00</time>
+    
+    &middot;
+    <strong>Site last built:</strong>
+    <time class="fmt-date" datetime="2026-12-14T16:01:16.652Z">2026-12-14T16:01:16.652Z</time>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+    <p style="margin: 0;">
+      <a href="https://github.io" style="color: #0056b3;">Physical Media and Digital Ownership</a> © 2026 by <a href="https://github.com" style="color: #0056b3;">Tessa Daley</a> is licensed under <a href="https://creativecommons.org" style="color: #0056b3;">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International</a><img src="https://creativecommons.org" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://creativecommons.org" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://creativecommons.org" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://creativecommons.org" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
+    </p>
+    <img src="/img/badge.svg" alt="AI Badge" style="height: 20px; width: auto;"> 
+    <body>Used for troubleshooting purposes</body>
+  </div>
+</footer>
 
 <is-land on:visible>
   <template data-island>

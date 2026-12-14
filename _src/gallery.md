@@ -25,13 +25,13 @@ layout: base.njk
   </div>
   <section class="topic" v-show="active === 'all' || active === 'tech'">
     <h3>Tech</h3>
-    <img src="../img/tech/cdplayer.jpg" alt="Silver and black vertical CD player stereo system">
+    <img src="../img/tech/cdplayer.jpg" alt="Silver and black CD player stereo system">
     <img src="../img/tech/dvdburner.jpg" alt="External silver DVD burner drive standing upright">
   </section>
   <section class="topic" v-show="active === 'all' || active === 'media'">
     <h3>Media</h3>
     <img src="../img/media/cds.jpg" alt="Tall stack of CD jewel cases on a stand">
-    <img src="../img/media/shelf.jpg" alt="Wooden bookcase filled with physical media and collectibles">
+    <img src="../img/media/shelf.jpg" alt="Bookcase filled with physical media and collectibles">
   </section>
   <section class="topic" v-show="active === 'all' || active === 'stores'">
     <h3>Stores</h3>

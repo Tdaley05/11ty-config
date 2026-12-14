@@ -1,5 +1,5 @@
 ---
-title: The Other Side of The ARgument
+title: The Other Side of The Argument
 order: 5
 ---
 
@@ -9,4 +9,4 @@ You may not agree with me or other people about the importance of physical media
 
 I understand. Just like collecting anything, it can cost quite a bit, not to mention the costs to manufacture these discs or other media.
 
-Resources to be add (they few I have are books I'm looking through, will add sites soon)
+Resources to be added (there are few I have that are books I'm looking through, will add cites soon)
